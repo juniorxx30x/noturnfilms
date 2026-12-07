@@ -1,0 +1,50 @@
+{
+  "name": "Season",
+  "type": "object",
+  "properties": {
+    "series_id": {
+      "type": "string"
+    },
+    "season_number": {
+      "type": "number"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "poster_url": {
+      "type": "string"
+    },
+    "year": {
+      "type": "number"
+    },
+    "episodes_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "series_id",
+    "season_number"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

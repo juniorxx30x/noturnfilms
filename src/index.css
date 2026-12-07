@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Superfícies e texto — neutros frios com texto levemente quente */
+    --background: 240 9% 5%;
+    --foreground: 40 12% 95%;
+    --card: 240 8% 8%;
+    --card-foreground: 40 12% 95%;
+    --popover: 240 8% 9%;
+    --popover-foreground: 40 12% 95%;
+    --surface: 240 8% 8%;
+    --surface-hover: 240 7% 12%;
+    --secondary: 240 7% 13%;
+    --secondary-foreground: 40 12% 95%;
+    --muted: 240 7% 12%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 240 7% 16%;
+    --accent-foreground: 40 12% 95%;
+
+    /* Identidade — violeta profundo, sólido */
+    --primary: 258 62% 58%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 258 62% 58%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 45% 44%;
+    --warning: 38 72% 55%;
+
+    --border: 240 7% 16%;
+    --input: 240 7% 18%;
+
+    --chart-1: 258 62% 58%;
+    --chart-2: 232 55% 58%;
+    --chart-3: 190 45% 52%;
+    --chart-4: 152 45% 48%;
+    --chart-5: 30 65% 58%;
+
+    /* Geometria e tipografia */
+    --radius: 0.5rem;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --sidebar-background: 240 9% 6%;
+    --sidebar-foreground: 40 12% 95%;
+    --sidebar-primary: 258 62% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 7% 12%;
+    --sidebar-accent-foreground: 40 12% 95%;
+    --sidebar-border: 240 7% 16%;
+    --sidebar-ring: 258 62% 58%;
+  }
+
+  .dark {
+    --background: 240 9% 5%;
+    --foreground: 40 12% 95%;
+    --card: 240 8% 8%;
+    --card-foreground: 40 12% 95%;
+    --popover: 240 8% 9%;
+    --popover-foreground: 40 12% 95%;
+    --surface: 240 8% 8%;
+    --surface-hover: 240 7% 12%;
+    --secondary: 240 7% 13%;
+    --secondary-foreground: 40 12% 95%;
+    --muted: 240 7% 12%;
+    --muted-foreground: 240 5% 58%;
+    --accent: 240 7% 16%;
+    --accent-foreground: 40 12% 95%;
+    --primary: 258 62% 58%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 258 62% 58%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 7% 16%;
+    --input: 240 7% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  /* Dentro do app (webtoapp.design) o app já tem navegação e rodapé nativos */
+  html.in-app .app-hide {
+    display: none !important;
+  }
+  html.in-app main {
+    padding-bottom: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary) / 0.65);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border: 2px solid hsl(var(--background));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(240 6% 26%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+
+  /* Grade de página única para todas as telas */
+  .shell {
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Rótulo editorial acima de títulos */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground;
+  }
+
+  /* Marcador de seção: barra sólida, sem brilho */
+  .section-line {
+    position: relative;
+    padding-left: 16px;
+  }
+  .section-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: hsl(var(--primary));
+  }
+
+  .card-hover {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Aliases legados mantidos planos (sem gradiente nem brilho) */
+  .noturn-gradient {
+    background-color: hsl(var(--background));
+  }
+  .glass {
+    background-color: hsl(var(--background) / 0.94);
+  }
+  .red-glow,
+  .noturn-glow {
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.35);
+  }
+  .red-glow-hover {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .nav-icon,
+  .icon-anim {
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .logo-anim {
+    transition: opacity 0.2s ease;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.45s ease forwards;
+  }
+  .animate-slide-up {
+    animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-fade-in-up {
+    animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-fade-in-up {
+    animation: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
